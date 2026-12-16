@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>すげのんの開発実験室</title>
+<meta name="claude:search" content="AIを使って作った小さなウェブツールの一覧ページ。AI活用タイプ診断と、家計の値上がりを計算するツールなどをカードで並べ、それぞれ何ができるかと公開日を示す。作品集、ポートフォリオとも言える。">
+<meta name="description" content="AIで小さなツールを作る開発実験の一覧。AI活用タイプ診断、わが家の値上がりチェックなど。">
+<meta property="og:title" content="すげのんの開発実験室">
+<meta property="og:description" content="AIで作った小さなツールの一覧。どれも無料・登録なしで使えます。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fff4e8;--card:#fff;--ink:#3a2a24;--sub:#8a7368;--coral:#ff6b57;--sun:#ffc94d;--mint:#2fbf9f;--line:#f1dccd}
+:root[data-theme=dark]{color-scheme:dark;--bg:#2a1f1b;--card:#3a2c26;--ink:#fff3ea;--sub:#d1b8aa;--line:#4d3b33}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#2a1f1b;--card:#3a2c26;--ink:#fff3ea;--sub:#d1b8aa;--line:#4d3b33}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.7 "Zen Maru Gothic","Hiragino Maru Gothic ProN","Hiragino Sans",system-ui,sans-serif;overflow-x:clip}
+.app{max-width:720px;margin:0 auto;padding:20px 16px 48px}
+header{background:var(--ink);color:#fff;border-radius:28px;padding:26px 22px;position:relative;overflow:hidden}
+:root[data-theme=dark] header{background:#4a372f}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) header{background:#4a372f}}
+header small{background:var(--sun);color:#3a2a24;font-weight:900;border-radius:99px;padding:4px 12px;font-size:13px}
+header h1{font-weight:900;font-size:clamp(30px,8vw,44px);line-height:1.2;margin:14px 0 8px}
+header p{margin:0;opacity:.9;max-width:34em}
+header svg{position:absolute;right:14px;top:14px;width:80px}
+header h1{padding-right:70px}
+.list{display:grid;gap:16px;margin-top:20px}
+a.card{display:grid;grid-template-columns:96px minmax(0,1fr);gap:16px;align-items:center;background:var(--card);border-radius:24px;padding:16px;color:inherit;text-decoration:none;box-shadow:0 5px 0 var(--line);transition:transform .15s}
+a.card:hover{transform:translateY(-2px)}
+a.card:focus-visible{outline:3px solid #5aa9ff;outline-offset:3px}
+.ic{width:96px;height:96px;border-radius:22px;display:grid;place-items:center}
+.ic svg{width:70px;height:70px}
+.card h2{font-weight:900;font-size:20px;margin:0 0 4px;line-height:1.35}
+.card p{margin:0;font-size:15px;color:var(--sub)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.tags span{font-size:12px;font-weight:700;border-radius:99px;padding:2px 10px;background:var(--bg)}
+.go{font-weight:900;color:var(--coral);font-size:14px;margin-top:6px;display:block}
+.next{border:3px dashed var(--line);border-radius:24px;padding:18px;text-align:center;color:var(--sub);font-weight:700}
+footer{margin-top:28px;font-size:14px;color:var(--sub);text-align:center}
+footer a{color:var(--coral);font-weight:700}
+@media(max-width:420px){a.card{grid-template-columns:72px minmax(0,1fr)}.ic{width:72px;height:72px}.ic svg{width:52px;height:52px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+<small>開発実験室</small>
+<h1>AIで作った<br>小さなツール</h1>
+<p>話題のAIをさわりながら、1〜2週間に1つずつ作って公開しています。どれも無料・登録なしで使えます。</p>
+<svg viewBox="0 0 120 120" aria-hidden="true"><rect x="22" y="30" width="76" height="62" rx="18" fill="#ffc94d"/><rect x="34" y="44" width="52" height="30" rx="10" fill="#fff"/><circle cx="48" cy="59" r="6" fill="#3a2a24"/><circle cx="72" cy="59" r="6" fill="#3a2a24"/><path d="M60 30 v-12" stroke="#ffc94d" stroke-width="6" stroke-linecap="round"/><circle cx="60" cy="14" r="7" fill="#ff6b57"/><rect x="40" y="92" width="40" height="12" rx="6" fill="#ffc94d"/></svg>
+</header>
+
+<div class="list" id="list"></div>
+<div class="next" style="margin-top:16px">次のツールを作っています。公開したらXでお知らせします。</div>
+
+<footer>作った人：<a href="https://x.com/sugenon_shikumi">すげのん（@sugenon_shikumi）</a></footer>
+</div>
+<script>
+{
+const P=[
+ {u:'https://breaxpartners.github.io/bukka/',t:'わが家の値上がりチェック',d:'5年前と同じ暮らし、いま月いくら高い？ 金額をタップで選ぶだけで、わが家の値上がり額と去年からの変化が分かります。',tags:['家計','物価','2026年12月'],bg:'#ff6b57',ic:'<path d="M14 30 h44 l-6 26 h-32 z" fill="#fff"/><path d="M18 30 q18 -22 36 0" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/><rect x="38" y="6" width="26" height="14" rx="4" fill="#ffc94d"/><text x="51" y="17" text-anchor="middle" font-size="10" font-weight="900" fill="#3a2a24" font-family="sans-serif">¥</text>'},
+ {u:'https://breaxpartners.github.io/ai-type-shindan/',t:'AI活用タイプ診断',d:'仕事や毎日の使い方から、あなたのAI活用タイプを16タイプで診断。次にAIに任せるといいことと、向いているAIも分かります。',tags:['AI','診断','2026年12月'],bg:'#2fbf9f',ic:'<rect x="12" y="16" width="48" height="40" rx="12" fill="#fff"/><circle cx="28" cy="36" r="5" fill="#3a2a24"/><circle cx="44" cy="36" r="5" fill="#3a2a24"/><path d="M36 16 v-8" stroke="#fff" stroke-width="4" stroke-linecap="round"/><circle cx="36" cy="7" r="4" fill="#ffc94d"/>'}];
+document.getElementById('list').innerHTML=P.map(p=>`<a class="card" href="${p.u}"><span class="ic" style="background:${p.bg}"><svg viewBox="0 0 72 64" aria-hidden="true">${p.ic}</svg></span><span><h2>${p.t}</h2><p>${p.d}</p><span class="tags">${p.tags.map(x=>`<span>${x}</span>`).join('')}</span><span class="go">使ってみる →</span></span></a>`).join('');
+}
+</script>
+<script data-goatcounter="https://breaxpartners.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
