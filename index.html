@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>すげのんの開発実験室</title>
 <meta name="claude:search" content="暮らしと仕事向けのアプリやWebサービスの一覧ページ。AI活用タイプ診断と、家計の値上がりを計算するツールなどをカードで並べ、それぞれ何ができるかと公開日を示す。作品集、ポートフォリオとも言える。">
-<meta name="description" content="すげのんが作ったアプリ・Webサービスの一覧。わが家の値上がりチェック、AI活用タイプ診断など。">
+<meta name="description" content="すげのんが作ったアプリ・Webサービスの一覧。手元のお金、どこに置くと何年後いくら？、わが家の値上がりチェック、AI活用タイプ診断など。">
 <meta property="og:title" content="すげのんの開発実験室">
 <meta property="og:description" content="暮らしと仕事の「困った」を形にしたアプリ・Webサービスの一覧。">
 <link rel="canonical" href="https://breaxpartners.github.io/">
@@ -64,6 +64,7 @@ footer a{color:var(--coral);font-weight:700}
 <script>
 {
 const P=[
+ {u:'https://breaxpartners.github.io/okiba/',t:'手元のお金、どこに置くと何年後いくら？',d:'預金・国債・投資信託を物価込みで比べる。金額と使う時期をタップで選ぶだけで、1・3・5・10年後の目安が並んで見えます。',tags:['お金','物価','2026年12月'],bg:'#17453b',ic:'<path d="M12 10 v44 h50" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><rect x="20" y="36" width="9" height="13" rx="2" fill="#2fbf9f"/><rect x="34" y="28" width="9" height="21" rx="2" fill="#2fbf9f"/><rect x="48" y="20" width="9" height="29" rx="2" fill="#2fbf9f"/><circle cx="52" cy="10" r="6" fill="#ffc94d"/>'},
  {u:'https://breaxpartners.github.io/bukka/',t:'わが家の値上がりチェック',d:'5年前と同じ暮らし、いま月いくら高い？ 金額をタップで選ぶだけで、わが家の値上がり額と去年からの変化が分かります。',tags:['家計','物価','2026年12月'],bg:'#ff6b57',ic:'<path d="M14 30 h44 l-6 26 h-32 z" fill="#fff"/><path d="M18 30 q18 -22 36 0" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/><rect x="38" y="6" width="26" height="14" rx="4" fill="#ffc94d"/><text x="51" y="17" text-anchor="middle" font-size="10" font-weight="900" fill="#3a2a24" font-family="sans-serif">¥</text>'},
  {u:'https://breaxpartners.github.io/ai-type-shindan/',t:'AI活用タイプ診断',d:'仕事や毎日の使い方から、あなたのAI活用タイプを16タイプで診断。次にAIに任せるといいことと、向いているAIも分かります。',tags:['AI','診断','2026年12月'],bg:'#2fbf9f',ic:'<rect x="12" y="16" width="48" height="40" rx="12" fill="#fff"/><circle cx="28" cy="36" r="5" fill="#3a2a24"/><circle cx="44" cy="36" r="5" fill="#3a2a24"/><path d="M36 16 v-8" stroke="#fff" stroke-width="4" stroke-linecap="round"/><circle cx="36" cy="7" r="4" fill="#ffc94d"/>'}];
 document.getElementById('list').innerHTML=P.map(p=>`<a class="card" href="${p.u}"><span class="ic" style="background:${p.bg}"><svg viewBox="0 0 72 64" aria-hidden="true">${p.ic}</svg></span><span><h2>${p.t}</h2><p>${p.d}</p><span class="tags">${p.tags.map(x=>`<span>${x}</span>`).join('')}</span><span class="go">使ってみる →</span></span></a>`).join('');
